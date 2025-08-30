@@ -683,102 +683,102 @@ in_pool = function(self, args)
 return true
 end
 }
---SMODS.Joker {
---key = "mcneuros",
---loc_txt = {
---name = "McNeuro's",
---text = {
---"If played hand consists of exactly",
---"{C:attention}#1#{}, lose {C:money}$#2#{} and create",
---"two random {C:tarot}Tarot{} cards. {C:inactive}(Required", 
---"{C:inactive}hand changes after each activation)"
---}
---},
---credits = {
---idea = {"PaulaMarina"},
---art = {"None"},
---code = {"PaulaMarina"}
---},
---atlas = "neuroCustomJokers", pools = { ["neurJoker"] = true}, 
---rarity = 1, 
---cost = 4, 
---unlocked = true, 
---discovered = false, 
---blueprint_compat = true, 
---eternal_compat = true, 
---perishable_compat = true,
---pos = { x = 1, y = 0 },
---config = { extra = { cycle = 1, dollars = 2, tarots = 2 }},
---loc_vars = function(self,info_queue,center)
---local ret = ""
---if center.ability.extra.cycle == 1 then
---ret = "two 9s"
---elseif center.ability.extra.cycle == 2 then
---ret = "one 9"
---elseif center.ability.extra.cycle == 3 then
---ret = "one 6"
---elseif center.ability.extra.cycle == 4 then
---ret = "one 7"
---elseif center.ability.extra.cycle == 0 then
---ret = "two 4s and two 5s"
---end
---return { vars = { ret, center.ability.extra.dollars}}
---end,
---calculate = function(self, card, context)
---if context.joker_main then
---local activate = false
---if card.ability.extra.cycle == 1 then
---activate = #context.full_hand == 2 and context.full_hand[1]:get_id() == 9 and context.full_hand[2]:get_id() == 9
---elseif card.ability.extra.cycle == 2 then
---activate = #context.full_hand == 1 and context.full_hand[1]:get_id() == 9
---elseif card.ability.extra.cycle == 3 then
---activate = #context.full_hand == 1 and context.full_hand[1]:get_id() == 6
---elseif card.ability.extra.cycle == 4 then
---activate = #context.full_hand == 1 and context.full_hand[1]:get_id() == 7
---elseif card.ability.extra.cycle == 0 then
---if #context.full_hand == 4 then
---local fours = 0
---local fives = 0
---for _key, val in ipairs(context.full_hand) do
---if val:get_id() == 4 then fours = fours + 1 end
---if val:get_id() == 5 then fives = fives + 1 end
---end
---if fours == 2 and fives == 2 then activate = true end
---end
---end
---if activate then
---card.ability.extra.cycle = math.fmod(card.ability.extra.cycle + 1, 5)
---G.E_MANAGER:add_event(Event({
---func = (function()
---if G.consumeables.config.card_limit > #G.consumeables.cards + 1 then
---play_sound('timpani')
---G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 2
---SMODS.add_card {
---set = 'Tarot',
---key_append = 'mcneuros' 
---}
---SMODS.add_card {
---set = 'Tarot',
---key_append = 'mcneuros' 
---}
---elseif G.consumeables.config.card_limit > #G.consumeables.cards then
---play_sound('timpani')
---G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
---SMODS.add_card {
---set = 'Tarot',
---key_append = 'mcneuros' 
---}
---end
---G.GAME.consumeable_buffer = 0
---return true
---end)
---}))
---delay(0.5)
---return { dollars = (-1) * card.ability.extra.dollars }
---end
---end
---end
---}
+SMODS.Joker {
+key = "mcneuros",
+loc_txt = {
+name = "McNeuro's",
+text = {
+"If played hand consists of exactly",
+"{C:attention}#1#{}, lose {C:money}$#2#{} and create",
+"two random {C:tarot}Tarot{} cards. {C:inactive}(Required", 
+"{C:inactive}hand changes after each activation)"
+}
+},
+credits = {
+idea = {"PaulaMarina"},
+art = {"None"},
+code = {"PaulaMarina"}
+},
+atlas = "neuroCustomJokers", pools = { ["neurJoker"] = true}, 
+rarity = 1, 
+cost = 4, 
+unlocked = true, 
+discovered = false, 
+blueprint_compat = true, 
+eternal_compat = true, 
+perishable_compat = true,
+pos = { x = 6, y = 8 },
+config = { extra = { cycle = 1, dollars = 2, tarots = 2 }},
+loc_vars = function(self,info_queue,center)
+local ret = ""
+if center.ability.extra.cycle == 1 then
+ret = "two 9s"
+elseif center.ability.extra.cycle == 2 then
+ret = "one 9"
+elseif center.ability.extra.cycle == 3 then
+ret = "one 6"
+elseif center.ability.extra.cycle == 4 then
+ret = "one 7"
+elseif center.ability.extra.cycle == 0 then
+ret = "two 4s and two 5s"
+end
+return { vars = { ret, center.ability.extra.dollars}}
+end,
+calculate = function(self, card, context)
+if context.joker_main then
+local activate = false
+if card.ability.extra.cycle == 1 then
+activate = #context.full_hand == 2 and context.full_hand[1]:get_id() == 9 and context.full_hand[2]:get_id() == 9
+elseif card.ability.extra.cycle == 2 then
+activate = #context.full_hand == 1 and context.full_hand[1]:get_id() == 9
+elseif card.ability.extra.cycle == 3 then
+activate = #context.full_hand == 1 and context.full_hand[1]:get_id() == 6
+elseif card.ability.extra.cycle == 4 then
+activate = #context.full_hand == 1 and context.full_hand[1]:get_id() == 7
+elseif card.ability.extra.cycle == 0 then
+if #context.full_hand == 4 then
+local fours = 0
+local fives = 0
+for _key, val in ipairs(context.full_hand) do
+if val:get_id() == 4 then fours = fours + 1 end
+if val:get_id() == 5 then fives = fives + 1 end
+end
+if fours == 2 and fives == 2 then activate = true end
+end
+end
+if activate then
+card.ability.extra.cycle = math.fmod(card.ability.extra.cycle + 1, 5)
+G.E_MANAGER:add_event(Event({
+func = (function()
+if G.consumeables.config.card_limit > #G.consumeables.cards + 1 then
+play_sound('timpani')
+G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 2
+SMODS.add_card {
+set = 'Tarot',
+key_append = 'mcneuros' 
+}
+SMODS.add_card {
+set = 'Tarot',
+key_append = 'mcneuros' 
+}
+elseif G.consumeables.config.card_limit > #G.consumeables.cards then
+play_sound('timpani')
+G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+SMODS.add_card {
+set = 'Tarot',
+key_append = 'mcneuros' 
+}
+end
+G.GAME.consumeable_buffer = 0
+return true
+end)
+}))
+delay(0.5)
+return { dollars = (-1) * card.ability.extra.dollars }
+end
+end
+end
+}
 SMODS.Joker {
 key = "plasma_globe",
 loc_txt = {
@@ -1227,58 +1227,58 @@ end
 end
 }
 --Stream related
---SMODS.Joker{
---key = "hype",
---loc_txt = {
---name = "Hype Train",
---text = {"Gives {C:money}$#1#{} at end of round, increases by",
---"{C:money}$#2#{} if played hand contains a {C:attention}Donation",
---"{C:attention}Card{}. {C:red,E:2}Destroys self{} after {C:attention}two {C:inactive}[#3#]{}",
---"consecutive hands without {C:attention}Donation Cards{}."},
---},
---atlas = "neuroCustomJokers", pools = { ["neurJoker"] = true},
---rarity = 2,
---cost = 6,
---credits = {
---sug = {"2nd Umbrella"},
---idea = {"That one guy"},
---art = {"None"},
---code = {"PaulaMarina"}
---},
---unlocked = true,  
---discovered = false, 
---blueprint_compat = false, 
---eternal_compat = false, 
---perishable_compat = true, 
---pos = {x = 1, y = 0},
---config = { extra = { gain = 1 , upg = 1, no_bit_hands = 0, max_no_bit_hands = 2 } },
---loc_vars = function(self,info_queue,center)
---info_queue[#info_queue + 1] = G.P_CENTERS.m_dono
---return {vars = {center.ability.extra.gain,center.ability.extra.upg, center.ability.extra.no_bit_hands }}
---end,
---calc_dollar_bonus = function(self, card)
---return card.ability.extra.gain
---end,
---calculate = function(self,card,context)
---if context.after and not context.blueprint then
---card.ability.extra.no_bit_hands = card.ability.extra.no_bit_hands + 1
---for _k, val in ipairs(context.scoring_hand) do
---if SMODS.has_enhancement(val,'m_dono') then
---card.ability.extra.gain = card.ability.extra.gain + card.ability.extra.upg
---card.ability.extra.no_bit_hands = 0
---break
---end
---end
---if card.ability.extra.no_bit_hands == card.ability.extra.max_no_bit_hands then
---SMODS.destroy_cards(card)
---return { message = "Destroyed" }
---end
---end
---end,
---in_pool = function(self,wawa,wawa2)
---return true
---end
---}
+SMODS.Joker{
+key = "hype",
+loc_txt = {
+name = "Hype Train",
+text = {"Gives {C:money}$#1#{} at end of round, increases by",
+"{C:money}$#2#{} if played hand contains a {C:attention}Donation",
+"{C:attention}Card{}. {C:red,E:2}Destroys self{} after {C:attention}two {C:inactive}[#3#]{}",
+"consecutive hands without {C:attention}Donation Cards{}."},
+},
+atlas = "neuroCustomJokers", pools = { ["neurJoker"] = true},
+rarity = 2,
+cost = 6,
+credits = {
+sug = {"2nd Umbrella"},
+idea = {"That one guy"},
+art = {"None"},
+code = {"PaulaMarina"}
+},
+unlocked = true,  
+discovered = false, 
+blueprint_compat = false, 
+eternal_compat = false, 
+perishable_compat = true, 
+pos = {x = 8, y = 8},
+config = { extra = { gain = 1 , upg = 1, no_bit_hands = 0, max_no_bit_hands = 2 } },
+loc_vars = function(self,info_queue,center)
+info_queue[#info_queue + 1] = G.P_CENTERS.m_dono
+return {vars = {center.ability.extra.gain,center.ability.extra.upg, center.ability.extra.no_bit_hands }}
+end,
+calc_dollar_bonus = function(self, card)
+return card.ability.extra.gain
+end,
+calculate = function(self,card,context)
+if context.after and not context.blueprint then
+card.ability.extra.no_bit_hands = card.ability.extra.no_bit_hands + 1
+for _k, val in ipairs(context.scoring_hand) do
+if SMODS.has_enhancement(val,'m_dono') then
+card.ability.extra.gain = card.ability.extra.gain + card.ability.extra.upg
+card.ability.extra.no_bit_hands = 0
+break
+end
+end
+if card.ability.extra.no_bit_hands == card.ability.extra.max_no_bit_hands then
+SMODS.destroy_cards(card)
+return { message = "Destroyed" }
+end
+end
+end,
+in_pool = function(self,wawa,wawa2)
+return true
+end
+}
 SMODS.Joker{ 
 key = "techhard",
 loc_txt = {
